@@ -108,7 +108,7 @@ Total estimasi pendapatan harian awal: **Rp147.000**.
 ### Langkah Eksekusi
 
 ```bash
-git clone [https://github.com/valen32oreo/tugas_inheritance.git](https://github.com/valen32oreo/tugas_inheritance.git)
+git clone [https://github.com/valen32matcha/tugas_inheritance.git](https://github.com/valen32matcha/tugas_inheritance.git)
 cd tugas_inheritance
 python tugas.py
 ```
