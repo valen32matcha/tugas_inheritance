@@ -343,7 +343,7 @@ def main() -> None:
             print("Terima kasih telah menggunakan sistem shelter.")
             break
         else:
-            print("Menu tidak tersedia.")
+            print("Menuu tidak tersedia.")
 
 
 if __name__ == "__main__":
