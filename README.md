@@ -1,6 +1,6 @@
 # Sistem Penitipan & Shelter Hewan (Happy Paws Shelter)
 
-Mini project aplikasi CLI berbasis Python untuk menerapkan konsep **Object-Oriented Programming (OOP)** khususnya *Inheritance*, *Method Overriding*, `super()`, *Polymorphism*, dan *Composition* sebagai pengembangan langsung dari file latihan pewarisan kelas `Hewan`.
+Mini project aplikasi CLI berbasis Python untuk menerapkan konsep **Object-Oriented Programming (OOP)**, khususnya *Inheritance*, *Method Overriding*, `super()`, *Polymorphism*, dan *Composition* sebagai pengembangan langsung dari file latihan pewarisan kelas `Hewan`.
 
 Aplikasi ini berjalan menggunakan *standard library* Python tanpa dependensi eksternal.
 
@@ -29,13 +29,14 @@ tugas_inheritance/
 ```text
 Hewan (Parent Class)
 │   Atribut: id_hewan, nama, jenis, umur_tahun, energi, sudah_makan
-│   Method : jenis_hewan(), info(), suara(), bergerak(), makan(), hitung_biaya_harian()
+│   Method : jenis_hewan(), info(), suara(), _kurangi_energi(), bergerak(), makan(), hitung_biaya_harian()
 │
 ├── Kucing
 │   ├── Atribut tambahan: warna_bulu, indoor
 │   └── Override        : info(), suara(), bergerak(), hitung_biaya_harian()
 │
 ├── Anjing
+│   ├── Konstanta class : TAMBAHAN_UKURAN
 │   ├── Atribut tambahan: ukuran ("Kecil" | "Sedang" | "Besar"), terlatih
 │   ├── Override        : info(), suara(), bergerak(), hitung_biaya_harian()
 │   └── Method khusus   : latih()
@@ -52,17 +53,19 @@ ShelterHewan (Manager Class / Composition)
 ## Fitur Aplikasi
 
 - **1. Lihat semua hewan** — menampilkan informasi detail, suara, tarif harian, total hewan terdaftar, dan estimasi pendapatan harian shelter.
-- **2. Tambah hewan baru** — registrasi `Kucing`, `Anjing`, atau `Burung` dengan ID otomatis berurutan secara global (`KCG-xxx`, `AJG-xxx`, `BRG-xxx`) dan validasi input.
-- **3. Interaksi dengan hewan** — pencarian ID *case-insensitive* untuk memberi makan, mengajak bergerak/bermain, mendengarkan suara, dan melatih perintah dasar (khusus `Anjing`).
-- **4. Hitung estimasi biaya penitipan** — menampilkan rincian tarif dasar, biaya tambahan, total tarif harian, dan estimasi total biaya berdasarkan durasi hari penitipan.
-- **5. Adopsi / Checkout hewan** — menghapus hewan dari daftar aktif shelter berdasarkan ID.
+- **2. Tambah hewan baru** — registrasi `Kucing`, `Anjing`, atau `Burung` dengan ID otomatis berurutan secara global (`KCG-xxx`, `AJG-xxx`, `BRG-xxx`), validasi ketat untuk tiap pilihan (termasuk ukuran anjing), contoh ras/jenis per kategori, dan opsi ketik `batal` di setiap langkah.
+- **3. Interaksi dengan hewan** — menampilkan daftar ID aktif, pencarian ID *case-insensitive*, opsi `batal`, serta aksi memberi makan, mengajak bergerak/bermain, mendengarkan suara, dan melatih perintah dasar (khusus `Anjing`).
+- **4. Hitung estimasi biaya penitipan** — menampilkan daftar ID aktif, opsi `batal`, rincian tarif dasar, biaya tambahan, total tarif harian, dan estimasi total biaya berdasarkan durasi hari penitipan.
+- **5. Adopsi / Checkout hewan** — menampilkan daftar ID aktif, opsi `batal`, dan meminta konfirmasi `(y/n)` sebelum menghapus hewan dari shelter.
 - **0. Keluar** — mengakhiri sesi program.
 
-**Mekanisme Energi:**
+**Mekanisme Energi & Validasi:**
+- Validasi di konstruktor (`__init__()`): `id_hewan`, `nama`, dan `jenis` tidak boleh kosong, `umur_tahun >= 0`, serta `ukuran` pada `Anjing` wajib bernilai `Kecil`, `Sedang`, atau `Besar`.
 - Setiap hewan baru dimulai dengan `energi = 100` dan `sudah_makan = False`.
 - `makan()` mengubah status menjadi sudah makan dan menambah energi `+30%` (maksimal `100%`).
 - `bergerak()` mengurangi energi `15%` (ditolak jika energi `< 15%`).
-- `Anjing.latih()` mengurangi energi `20%` (ditolak jika energi `< 20%`) dan mengubah status menjadi `terlatih = True`.
+- `Anjing.latih()` mengurangi energi `20%` (ditolak jika anjing sudah berstatus terlatih atau energi `< 20%`) dan mengubah status menjadi `terlatih = True`.
+- Status `sudah_makan` otomatis kembali menjadi `False` ketika energi turun di bawah `20%` setelah beraktivitas.
 
 > Catatan penyimpanan: data hewan disimpan di memori selama program berjalan dan akan kembali ke data awal setiap kali program dijalankan ulang.
 
@@ -141,8 +144,12 @@ Estimasi pendapatan harian: Rp147.000
 ```text
 Pilih menu: 4
 
-Masukkan ID hewan: KCG-001
-Jumlah hari penitipan: 5
+Daftar ID hewan aktif:
+ - KCG-001 | Tiko (Kucing)
+ - AJG-002 | Raka (Anjing)
+ - BRG-003 | Milo (Burung)
+Masukkan ID hewan (atau ketik 'batal'): KCG-001
+Jumlah hari penitipan (atau ketik 'batal'): 5
 
 Rincian tarif harian Tiko (Kucing Persia):
    Tarif dasar    : Rp30.000/hari
