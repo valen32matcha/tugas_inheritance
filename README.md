@@ -1,6 +1,6 @@
 # Sistem Penitipan & Shelter Hewan (Happy Paws Shelter)
 
-Mini project aplikasi CLI berbasis Python untuk menerapkan konsep **Object-Oriented Programming (OOP)** khususnya *Inheritance*, *Method Overriding*, `super()`, *Polymorphism*, dan *Composition* sebagai pengembangan langsung dari file latihan pewarisan kelas `Hewan`.
+Mini project aplikasi CLI berbasis Python untuk menerapkan konsep **Object-Oriented Programming (OOP)**—khususnya *Inheritance*, *Method Overriding*, `super()`, *Polymorphism*, dan *Composition*—sebagai pengembangan langsung dari file latihan pewarisan kelas `Hewan`.
 
 Aplikasi ini berjalan menggunakan *standard library* Python tanpa dependensi eksternal.
 
@@ -19,8 +19,8 @@ tugas_inheritance/
 | :--- | :--- |
 | **Inheritance** | `Kucing`, `Anjing`, dan `Burung` mewarisi atribut dan method dasar dari parent class `Hewan`. |
 | **Constructor Chaining (`super().__init__()`)** | Setiap *subclass* meneruskan `id_hewan`, `nama`, `jenis`, dan `umur_tahun` ke `Hewan`, lalu menambahkan atribut khusus masing-masing. |
-| **Method Overriding & Ekstensi (`super()`)** | `info()`, `bergerak()`, dan `hitung_biaya_harian()` di-*override* di tiap *subclass* dengan tetap memanggil implementasi induknya. |
-| **Polymorphism** | Method `suara()`, `info()`, `bergerak()`, dan `hitung_biaya_harian()` dipanggil secara seragam pada elemen bertipe `Hewan` di dalam `daftar_hewan`. |
+| **Method Overriding & Ekstensi (`super()`)** | `info()`, `bergerak()`, dan `hitung_biaya_harian()` di-*override* dengan memanggil implementasi induk via `super()`, sedangkan `suara()` di-*override* penuh di tiap *subclass*. |
+| **Polymorphism** | Method `suara()`, `info()`, `bergerak()`, dan `hitung_biaya_harian()` dipanggil secara seragam pada objek bertipe `Hewan` (baik di `daftar_hewan` maupun hasil pencarian ID). |
 | **Method Spesifik Subclass** | `Anjing.latih()` hanya tersedia untuk objek bertipe `Anjing` (divalidasi menggunakan `isinstance(hewan, Anjing)`). |
 | **Composition (*has-a*)** | Class `ShelterHewan` mengelola koleksi `list[Hewan]`, pembuatan ID otomatis, pencarian, adopsi, dan rekap pendapatan harian. |
 
@@ -51,18 +51,20 @@ ShelterHewan (Manager Class / Composition)
 
 ## Fitur Aplikasi
 
-1. **Lihat semua hewan** — menampilkan informasi detail, suara, tarif harian, total hewan terdaftar, dan estimasi pendapatan harian shelter.
-2. **Tambah hewan baru** — registrasi `Kucing`, `Anjing`, atau `Burung` dengan ID otomatis berurutan (`KCG-xxx`, `AJG-xxx`, `BRG-xxx`) dan validasi input.
-3. **Interaksi dengan hewan** — pencarian ID *case-insensitive* untuk memberi makan, mengajak bergerak/bermain, mendengarkan suara, dan melatih perintah dasar (khusus `Anjing`).
-4. **Hitung estimasi biaya penitipan** — menghitung total tarif berdasarkan durasi hari penitipan.
-5. **Adopsi / Checkout hewan** — menghapus hewan dari daftar aktif shelter berdasarkan ID.
-0. **Keluar** — mengakhiri sesi program.
+- **1. Lihat semua hewan** — menampilkan informasi detail, suara, tarif harian, total hewan terdaftar, dan estimasi pendapatan harian shelter.
+- **2. Tambah hewan baru** — registrasi `Kucing`, `Anjing`, atau `Burung` dengan ID otomatis berurutan secara global (`KCG-xxx`, `AJG-xxx`, `BRG-xxx`) dan validasi input.
+- **3. Interaksi dengan hewan** — pencarian ID *case-insensitive* untuk memberi makan, mengajak bergerak/bermain, mendengarkan suara, dan melatih perintah dasar (khusus `Anjing`).
+- **4. Hitung estimasi biaya penitipan** — menampilkan rincian tarif dasar, biaya tambahan, total tarif harian, dan estimasi total biaya berdasarkan durasi hari penitipan.
+- **5. Adopsi / Checkout hewan** — menghapus hewan dari daftar aktif shelter berdasarkan ID.
+- **0. Keluar** — mengakhiri sesi program.
 
 **Mekanisme Energi:**
 - Setiap hewan baru dimulai dengan `energi = 100` dan `sudah_makan = False`.
 - `makan()` mengubah status menjadi sudah makan dan menambah energi `+30%` (maksimal `100%`).
 - `bergerak()` mengurangi energi `15%` (ditolak jika energi `< 15%`).
 - `Anjing.latih()` mengurangi energi `20%` (ditolak jika energi `< 20%`) dan mengubah status menjadi `terlatih = True`.
+
+> Catatan penyimpanan: data hewan disimpan di memori selama program berjalan dan akan kembali ke data awal setiap kali program dijalankan ulang.
 
 ## Skema Tarif Penitipan Harian
 
@@ -80,7 +82,7 @@ Tarif dasar semua hewan adalah **Rp30.000/hari** ditambah biaya spesifik per *su
 
 ## Data Awal (Seed Data)
 
-Saat dijalankan, sistem otomatis memuat tiga data awal (termasuk objek `Tiko` dan `Raka` dari materi `inheritance.py`):
+Saat dijalankan, fungsi `seed_data()` otomatis memuat tiga data awal lengkap dengan atributnya masing-masing (termasuk objek `Tiko` dan `Raka` dari materi `inheritance.py`), sehingga perhitungan biaya dapat langsung ditampilkan tanpa meminta input ulang:
 
 | ID | Nama | Kategori | Jenis / Ras | Umur | Detail Khusus | Tarif/Hari |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -103,9 +105,11 @@ cd tugas_inheritance
 python tugas.py
 ```
 
-> Catatan: file `inheritance.py` sengaja dibiarkan sesuai materi asli sebagai pembanding (baris `raka.suara()` akan memunculkan `AttributeError` karena `super().self.nama`).
+> Catatan: file `inheritance.py` sengaja dibiarkan sesuai materi asli sebagai pembanding (baris `raka.suara()` akan memunculkan `AttributeError` karena `super().self.nama`). Pada `tugas.py`, bug tersebut diperbaiki menjadi `self.nama`, penamaan class diseragamkan ke *PascalCase*, method mengembalikan string (`return`) alih-alih langsung `print()`, dan `loncat()` disesuaikan menjadi `bergerak()` agar relevan untuk *subclass* `Burung`.
 
 ## Contoh Output
+
+**Melihat daftar hewan (Menu 1):**
 
 ```text
 === Happy Paws Shelter ===
@@ -130,6 +134,21 @@ Pilih menu: 1
 
 Total hewan: 3
 Estimasi pendapatan harian: Rp147.000
+```
+
+**Menghitung estimasi biaya penitipan (Menu 4):**
+
+```text
+Pilih menu: 4
+
+Masukkan ID hewan: KCG-001
+Jumlah hari penitipan: 5
+
+Rincian tarif harian Tiko (Kucing Persia):
+   Tarif dasar    : Rp30.000/hari
+   Biaya tambahan : Rp10.000/hari
+   Total per hari : Rp40.000/hari
+Estimasi selama 5 hari: Rp40.000 x 5 = Rp200.000
 ```
 
 ## Developer
