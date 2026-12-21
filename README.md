@@ -24,16 +24,6 @@ tugas_inheritance/
 | **Method Spesifik Subclass** | `Anjing.latih()` hanya tersedia untuk objek bertipe `Anjing` (divalidasi menggunakan `isinstance(hewan, Anjing)`). |
 | **Composition (*has-a*)** | Class `ShelterHewan` mengelola koleksi `list[Hewan]`, pembuatan ID otomatis, pencarian, adopsi, dan rekap pendapatan harian. |
 
-## Perbaikan dari File Materi (`inheritance.py`)
-
-| Aspek | File Materi (`inheritance.py`) | Mini Project (`tugas.py`) |
-| :--- | :--- | :--- |
-| **Bug `super().self.nama`** | `anjing.suara()` memicu `AttributeError` karena `super()` tidak memiliki atribut `self`. | Diperbaiki menjadi `self.nama` yang diwarisi langsung dari `Hewan`. |
-| **Duplikasi output `loncat()`** | `kucing.loncat()` memanggil `super().loncat()` lalu mencetak kalimat yang sama persis. | Diganti menjadi `bergerak()` dengan perilaku tambahan yang berbeda di tiap *subclass*. |
-| **Konvensi penamaan (PEP 8)** | Subclass ditulis huruf kecil (`kucing`, `anjing`). | Diseragamkan menjadi *PascalCase* (`Kucing`, `Anjing`, `Burung`). |
-| **Pola output method** | Langsung menggunakan `print()` di dalam method. | Mengembalikan nilai (`return`) agar lebih fleksibel dan mudah diolah kembali. |
-| **Cakupan *subclass*** | Terdiri dari 2 *subclass* (`kucing`, `anjing`). | Diperluas menjadi 3 *subclass* (`Kucing`, `Anjing`, `Burung`) dengan manager class `ShelterHewan`. |
-
 ## Hierarki & Arsitektur Class
 
 ```text
