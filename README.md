@@ -132,12 +132,6 @@ Total hewan: 3
 Estimasi pendapatan harian: Rp147.000
 ```
 
-## Ide Pengembangan Lanjutan
-
-- **Abstract Base Class (`abc`)**: menjadikan `Hewan` sebagai `ABC` dengan `@abstractmethod` pada `suara()` agar setiap *subclass* baru wajib mengimplementasikannya.
-- **Multilevel Inheritance**: menambahkan lapisan perantara seperti `Mamalia(Hewan)` dan `Unggas(Hewan)`.
-- **Persistensi JSON**: menyimpan dan memuat `daftar_hewan` dari file `.json` agar data tetap tersimpan setelah program ditutup.
-
 ## Developer
 
 - **Krisna Valencia Hidayat** — Ilmu Komputer (Kelas 3A-KOM), Semester 3, Fakultas Ilmu Komputer, UNIBA
