@@ -138,7 +138,7 @@ Estimasi pendapatan harian: Rp147.000
 - **Multilevel Inheritance**: menambahkan lapisan perantara seperti `Mamalia(Hewan)` dan `Unggas(Hewan)`.
 - **Persistensi JSON**: menyimpan dan memuat `daftar_hewan` dari file `.json` agar data tetap tersimpan setelah program ditutup.
 
-## Pengembang
+## Developer
 
 - **Krisna Valencia Hidayat** — Ilmu Komputer (Kelas 3A-KOM), Semester 3, Fakultas Ilmu Komputer, UNIBA
 - GitHub: [@valen32matcha](https://github.com/valen32matcha)
