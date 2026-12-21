@@ -1,32 +1,350 @@
+from __future__ import annotations
+
+
 class Hewan:
-    def __init__(self, nama, jenis, umur):
+    def __init__(self, id_hewan: str, nama: str, jenis: str, umur_tahun: int):
+        self.id_hewan = id_hewan
         self.nama = nama
         self.jenis = jenis
-        self.umur = umur
+        self.umur_tahun = umur_tahun
+        self.energi = 100
+        self.sudah_makan = False
 
-    def info(self):
-        return f"Nama: {self.nama} | Jenis: {self.jenis} | Umur: {self.umur} th"
+    def jenis_hewan(self) -> str:
+        return f"{self.nama} berjenis {self.jenis}"
 
-    def suara(self):
-        print(f"{self.nama} mengeluarkan suara.")
+    def info(self) -> str:
+        status_makan = "Sudah makan" if self.sudah_makan else "Belum makan"
+        return (
+            f"[{self.id_hewan}] {self.nama} | Ras/Jenis: {self.jenis} | "
+            f"Umur: {self.umur_tahun} thn | Energi: {self.energi}% | {status_makan}"
+        )
 
-    def hitung_biaya(self, hari):
-        return 50000 * hari
+    def suara(self) -> str:
+        return f"{self.nama} mengeluarkan suara."
+
+    def bergerak(self) -> str:
+        if self.energi < 15:
+            return f"{self.nama} terlalu lelah ({self.energi}%). Beri makan dulu!"
+        self.energi -= 15
+        return f"{self.nama} melompat/bergerak!"
+
+    def makan(self) -> str:
+        self.sudah_makan = True
+        self.energi = min(100, self.energi + 30)
+        return f"{self.nama} sudah makan. Energi sekarang {self.energi}%."
+
+    def hitung_biaya_harian(self) -> int:
+        return 30000
 
 
 class Kucing(Hewan):
-    def __init__(self, nama, jenis, umur, warna_bulu):
-        super().__init__(nama, jenis, umur)
+    def __init__(
+        self,
+        id_hewan: str,
+        nama: str,
+        jenis: str,
+        umur_tahun: int,
+        warna_bulu: str,
+        indoor: bool = True,
+    ):
+        super().__init__(id_hewan, nama, jenis, umur_tahun)
         self.warna_bulu = warna_bulu
+        self.indoor = indoor
 
-    def info(self):
-        return f"{super().info()} | Warna Bulu: {self.warna_bulu}"
+    def info(self) -> str:
+        lokasi = "Indoor" if self.indoor else "Outdoor"
+        return f"{super().info()} | Warna Bulu: {self.warna_bulu} | Tipe: {lokasi}"
 
-    def suara(self):
-        print(f"{self.nama}: Meow!")
+    def suara(self) -> str:
+        return f"{self.nama} bersuara: Meow!"
 
-    def hitung_biaya(self, hari):
-        return 60000 * hari
+    def bergerak(self) -> str:
+        energi_awal = self.energi
+        hasil = super().bergerak()
+        if self.energi < energi_awal:
+            return f"{hasil} Ia melompat lincah ke rak tinggi."
+        return hasil
+
+    def hitung_biaya_harian(self) -> int:
+        tambahan = 10000 if self.indoor else 15000
+        return super().hitung_biaya_harian() + tambahan
 
 
-# Lanjutkan class Anjing, Burung, dan menu CLI menggunakan while loop di sini
+class Anjing(Hewan):
+    def __init__(
+        self,
+        id_hewan: str,
+        nama: str,
+        jenis: str,
+        umur_tahun: int,
+        ukuran: str,
+        terlatih: bool = False,
+    ):
+        super().__init__(id_hewan, nama, jenis, umur_tahun)
+        self.ukuran = ukuran  # "Kecil", "Sedang", "Besar"
+        self.terlatih = terlatih
+
+    def info(self) -> str:
+        status_latih = "Terlatih" if self.terlatih else "Belum terlatih"
+        return f"{super().info()} | Ukuran: {self.ukuran} | {status_latih}"
+
+    def suara(self) -> str:
+        return f"{self.nama} bersuara: Guk Guk!"
+
+    def bergerak(self) -> str:
+        energi_awal = self.energi
+        hasil = super().bergerak()
+        if self.energi < energi_awal:
+            return f"{hasil} Ia berlari mengejar bola."
+        return hasil
+
+    def latih(self) -> str:
+        if self.energi < 20:
+            return f"{self.nama} terlalu lelah untuk latihan ({self.energi}%)."
+        self.energi -= 20
+        self.terlatih = True
+        return f"{self.nama} berhasil dilatih perintah dasar! Energi: {self.energi}%."
+
+    def hitung_biaya_harian(self) -> int:
+        tambahan_ukuran = {"Kecil": 15000, "Sedang": 25000, "Besar": 35000}
+        return super().hitung_biaya_harian() + tambahan_ukuran.get(self.ukuran, 20000)
+
+
+class Burung(Hewan):
+    def __init__(
+        self,
+        id_hewan: str,
+        nama: str,
+        jenis: str,
+        umur_tahun: int,
+        bisa_bicara: bool = False,
+    ):
+        super().__init__(id_hewan, nama, jenis, umur_tahun)
+        self.bisa_bicara = bisa_bicara
+
+    def info(self) -> str:
+        kemampuan = "Bisa meniru kata" if self.bisa_bicara else "Berkicau biasa"
+        return f"{super().info()} | Kemampuan: {kemampuan}"
+
+    def suara(self) -> str:
+        if self.bisa_bicara:
+            return f"{self.nama} berkicau: Halo! Selamat datang!"
+        return f"{self.nama} berkicau: Cuit cuit!"
+
+    def bergerak(self) -> str:
+        energi_awal = self.energi
+        hasil = super().bergerak()
+        if self.energi < energi_awal:
+            return f"{hasil} Ia terbang memutari sangkar besar."
+        return hasil
+
+    def hitung_biaya_harian(self) -> int:
+        tambahan = 12000 if self.bisa_bicara else 5000
+        return super().hitung_biaya_harian() + tambahan
+
+
+class ShelterHewan:
+    def __init__(self, nama_shelter: str):
+        self.nama_shelter = nama_shelter
+        self.daftar_hewan: list[Hewan] = []
+        self._counter_id = 1
+
+    def generate_id(self, prefix: str) -> str:
+        id_baru = f"{prefix}-{self._counter_id:03d}"
+        self._counter_id += 1
+        return id_baru
+
+    def tambah_hewan(self, hewan: Hewan) -> None:
+        self.daftar_hewan.append(hewan)
+
+    def cari_hewan(self, id_hewan: str) -> Hewan | None:
+        target = id_hewan.strip().upper()
+        for hewan in self.daftar_hewan:
+            if hewan.id_hewan.upper() == target:
+                return hewan
+        return None
+
+    def adopsi_hewan(self, id_hewan: str) -> Hewan | None:
+        hewan = self.cari_hewan(id_hewan)
+        if hewan is not None:
+            self.daftar_hewan.remove(hewan)
+        return hewan
+
+    def hitung_total_pendapatan_harian(self) -> int:
+        return sum(hewan.hitung_biaya_harian() for hewan in self.daftar_hewan)
+
+
+def input_int(prompt: str, minimum: int = 0) -> int:
+    while True:
+        try:
+            nilai = int(input(prompt).strip())
+            if nilai >= minimum:
+                return nilai
+            print(f"Input minimal {minimum}.")
+        except ValueError:
+            print("Input harus berupa bilangan bulat.")
+
+
+def input_ya_tidak(prompt: str) -> bool:
+    while True:
+        jawaban = input(f"{prompt} (y/n): ").strip().lower()
+        if jawaban in ("y", "ya"):
+            return True
+        if jawaban in ("n", "tidak"):
+            return False
+        print("Masukkan 'y' atau 'n'.")
+
+
+def format_rupiah(nominal: int) -> str:
+    return f"Rp{nominal:,.0f}".replace(",", ".")
+
+
+def seed_data(shelter: ShelterHewan) -> None:
+    shelter.tambah_hewan(
+        Kucing(shelter.generate_id("KCG"), "Tiko", "Kucing Persia", 2, "Putih", indoor=True)
+    )
+    shelter.tambah_hewan(
+        Anjing(shelter.generate_id("AJG"), "Raka", "Anjing Golden Retriever", 3, "Besar", terlatih=False)
+    )
+    shelter.tambah_hewan(
+        Burung(shelter.generate_id("BRG"), "Milo", "Parkit", 1, bisa_bicara=True)
+    )
+
+
+def menu_tampilkan_hewan(shelter: ShelterHewan) -> None:
+    print(f"\n--- Daftar Hewan di {shelter.nama_shelter} ---")
+    if not shelter.daftar_hewan:
+        print("Belum ada hewan terdaftar.")
+        return
+
+    for hewan in shelter.daftar_hewan:
+        print(hewan.info())
+        print(f"   Suara : {hewan.suara()}")
+        print(f"   Biaya : {format_rupiah(hewan.hitung_biaya_harian())}/hari")
+
+    print(f"\nTotal hewan: {len(shelter.daftar_hewan)}")
+    print(
+        f"Estimasi pendapatan harian: "
+        f"{format_rupiah(shelter.hitung_total_pendapatan_harian())}"
+    )
+
+
+def menu_tambah_hewan(shelter: ShelterHewan) -> None:
+    print("\n--- Tambah Hewan Baru ---")
+    print("1. Kucing\n2. Anjing\n3. Burung")
+    pilihan = input("Pilih kategori (1-3): ").strip()
+    if pilihan not in ("1", "2", "3"):
+        print("Kategori tidak valid.")
+        return
+
+    nama = input("Nama hewan: ").strip()
+    jenis = input("Ras / Jenis (mis. Persia, Golden Retriever): ").strip()
+    if not nama or not jenis:
+        print("Nama dan jenis tidak boleh kosong.")
+        return
+    umur = input_int("Umur (tahun): ", minimum=0)
+
+    if pilihan == "1":
+        warna = input("Warna bulu: ").strip() or "Tidak disebutkan"
+        indoor = input_ya_tidak("Apakah kucing indoor?")
+        hewan = Kucing(shelter.generate_id("KCG"), nama, jenis, umur, warna, indoor)
+    elif pilihan == "2":
+        print("Ukuran: 1. Kecil | 2. Sedang | 3. Besar")
+        peta_ukuran = {"1": "Kecil", "2": "Sedang", "3": "Besar"}
+        ukuran = peta_ukuran.get(input("Pilih ukuran (1-3): ").strip(), "Sedang")
+        terlatih = input_ya_tidak("Apakah sudah terlatih?")
+        hewan = Anjing(shelter.generate_id("AJG"), nama, jenis, umur, ukuran, terlatih)
+    else:
+        bisa_bicara = input_ya_tidak("Apakah bisa meniru kata?")
+        hewan = Burung(shelter.generate_id("BRG"), nama, jenis, umur, bisa_bicara)
+
+    shelter.tambah_hewan(hewan)
+    print(f"Berhasil menambahkan {hewan.nama} dengan ID {hewan.id_hewan}!")
+
+
+def menu_interaksi_hewan(shelter: ShelterHewan) -> None:
+    id_target = input("\nMasukkan ID hewan (mis. KCG-001): ").strip()
+    hewan = shelter.cari_hewan(id_target)
+    if hewan is None:
+        print("Hewan dengan ID tersebut tidak ditemukan.")
+        return
+
+    print(f"\nDipilih: {hewan.jenis_hewan()}")
+    print("1. Beri makan")
+    print("2. Ajak bergerak / bermain")
+    print("3. Dengarkan suara")
+    if isinstance(hewan, Anjing):
+        print("4. Latih perintah dasar (khusus Anjing)")
+
+    aksi = input("Pilih aksi: ").strip()
+    if aksi == "1":
+        print(hewan.makan())
+    elif aksi == "2":
+        print(hewan.bergerak())
+    elif aksi == "3":
+        print(hewan.suara())
+    elif aksi == "4" and isinstance(hewan, Anjing):
+        print(hewan.latih())
+    else:
+        print("Aksi tidak valid.")
+
+
+def menu_estimasi_biaya(shelter: ShelterHewan) -> None:
+    id_target = input("\nMasukkan ID hewan: ").strip()
+    hewan = shelter.cari_hewan(id_target)
+    if hewan is None:
+        print("Hewan dengan ID tersebut tidak ditemukan.")
+        return
+
+    hari = input_int("Jumlah hari penitipan: ", minimum=1)
+    tarif = hewan.hitung_biaya_harian()
+    total = tarif * hari
+    print(
+        f"Estimasi biaya untuk {hewan.nama} ({hewan.jenis}) selama {hari} hari: "
+        f"{format_rupiah(tarif)} x {hari} = {format_rupiah(total)}"
+    )
+
+
+def menu_adopsi_hewan(shelter: ShelterHewan) -> None:
+    id_target = input("\nMasukkan ID hewan yang diadopsi/checkout: ").strip()
+    hewan = shelter.adopsi_hewan(id_target)
+    if hewan is None:
+        print("Hewan dengan ID tersebut tidak ditemukan.")
+        return
+    print(f"{hewan.nama} ({hewan.id_hewan}) telah diadopsi/keluar dari shelter.")
+
+
+def main() -> None:
+    shelter = ShelterHewan("Happy Paws Shelter")
+    seed_data(shelter)
+
+    while True:
+        print(f"\n=== {shelter.nama_shelter} ===")
+        print("1. Lihat semua hewan")
+        print("2. Tambah hewan baru")
+        print("3. Interaksi dengan hewan")
+        print("4. Hitung estimasi biaya penitipan")
+        print("5. Adopsi / Checkout hewan")
+        print("0. Keluar")
+
+        menu = input("Pilih menu: ").strip()
+        if menu == "1":
+            menu_tampilkan_hewan(shelter)
+        elif menu == "2":
+            menu_tambah_hewan(shelter)
+        elif menu == "3":
+            menu_interaksi_hewan(shelter)
+        elif menu == "4":
+            menu_estimasi_biaya(shelter)
+        elif menu == "5":
+            menu_adopsi_hewan(shelter)
+        elif menu == "0":
+            print("Terima kasih telah menggunakan sistem shelter.")
+            break
+        else:
+            print("Menu tidak tersedia.")
+
+
+if __name__ == "__main__":
+    main()
