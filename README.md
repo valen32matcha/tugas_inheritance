@@ -1,6 +1,6 @@
 # Sistem Penitipan & Shelter Hewan (Happy Paws Shelter)
 
-Mini project aplikasi CLI berbasis Python untuk menerapkan konsep **Object-Oriented Programming (OOP)**—khususnya *Inheritance*, *Method Overriding*, `super()`, *Polymorphism*, dan *Composition*—sebagai pengembangan langsung dari file latihan pewarisan kelas `Hewan`.
+Mini project aplikasi CLI berbasis Python untuk menerapkan konsep **Object-Oriented Programming (OOP)** khususnya *Inheritance*, *Method Overriding*, `super()`, *Polymorphism*, dan *Composition* sebagai pengembangan langsung dari file latihan pewarisan kelas `Hewan`.
 
 Aplikasi ini berjalan menggunakan *standard library* Python tanpa dependensi eksternal.
 
