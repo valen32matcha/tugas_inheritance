@@ -298,10 +298,17 @@ def menu_estimasi_biaya(shelter: ShelterHewan) -> None:
         return
 
     hari = input_int("Jumlah hari penitipan: ", minimum=1)
+    biaya_dasar = Hewan.hitung_biaya_harian(hewan)
     tarif = hewan.hitung_biaya_harian()
+    biaya_tambahan = tarif - biaya_dasar
     total = tarif * hari
+
+    print(f"\nRincian tarif harian {hewan.nama} ({hewan.jenis}):")
+    print(f"   Tarif dasar    : {format_rupiah(biaya_dasar)}/hari")
+    print(f"   Biaya tambahan : {format_rupiah(biaya_tambahan)}/hari")
+    print(f"   Total per hari : {format_rupiah(tarif)}/hari")
     print(
-        f"Estimasi biaya untuk {hewan.nama} ({hewan.jenis}) selama {hari} hari: "
+        f"Estimasi selama {hari} hari: "
         f"{format_rupiah(tarif)} x {hari} = {format_rupiah(total)}"
     )
 
